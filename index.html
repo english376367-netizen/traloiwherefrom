@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Phản Xạ Trả Lời Tiếng Anh Cho Bé</title>
+    <style>
+        :root {
+            --primary-color: #9B59B6;
+            --secondary-color: #FF6B6B;
+            --success-color: #2ECC71;
+            --bg-color: #F6F4F8;
+            --card-bg: #FFFFFF;
+            --text-color: #2C3E50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .rule-box {
+            background-color: #F4ECF7;
+            border-left: 5px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 30px;
+        }
+
+        .rule-box h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .exercise-section {
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #E0E0E0;
+        }
+
+        .exercise-title {
+            font-size: 20px;
+            color: #34495E;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-block {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+            background-color: #FAFAFA;
+        }
+
+        .cue-box {
+            font-size: 14px;
+            color: #7F8C8D;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+
+        .dialogue {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        select, input[type="text"] {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 2px solid #BDC3C7;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        input[type="text"] {
+            width: 70%;
+            max-width: 400px;
+        }
+
+        .feedback {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .correct-text {
+            color: var(--success-color);
+        }
+
+        .incorrect-text {
+            color: var(--secondary-color);
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+            background-color: #FDFEFE;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: #8E44AD;
+            transform: translateY(-2px);
+        }
+
+        .score-board {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: var(--primary-color);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌟 BÀI TẬP PHẢN XẠ TRẢ LỜI TIẾNG ANH 🌟</h1>
+    <p style="text-align: center; color: #7F8C8D; font-weight: 500;">Bé cùng luyện phản xạ trả lời câu hỏi: "... from?"</p>
+
+    <!-- Hộp bí kíp -->
+    <div class="rule-box">
+        <h3>💡 Bí kíp trả lời thần tốc:</h3>
+        <ul>
+            <li>Người ta hỏi <b>Where is HE...</b> ➔ Trả lời: <b>He is from...</b> (hoặc <b>He's from...</b>)</li>
+            <li>Người ta hỏi <b>Where is SHE...</b> ➔ Trả lời: <b>She is from...</b> (hoặc <b>She's from...</b>)</li>
+            <li>Người ta hỏi <b>Where are YOU...</b> ➔ Trả lời: <b>I am from...</b> (hoặc <b>I'm from...</b>)</li>
+            <li>Người ta hỏi từ 2 người trở lên (<b>THEY</b>/Min and Anna...) ➔ Trả lời: <b>They are from...</b> (hoặc <b>They're from...</b>)</li>
+        </ul>
+    </div>
+
+    <form id="replyQuizForm">
+        <!-- BÀI 1 -->
+        <div class="exercise-section">
+            <div class="exercise-title">⭐ Bước 1: Khởi động - Chọn từ thích hợp để trả lời</div>
+            
+            <div class="question-block">
+                <div class="dialogue">
+                    💬 Hỏi: Where is <b>she</b> from? <br>
+                    ➔ Đáp: 
+                    <select data-ans="she is">
+                        <option value="">-- Chọn --</option>
+                        <option value="he is">He is</option>
+                        <option value="she is">She is</option>
+                        <option value="they are">They are</option>
+                    </select>
+                    from Vietnam.
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Câu hỏi dùng "she" (cô ấy) thì câu trả lời cũng phải bắt đầu bằng <b>She is</b>.</div>
+            </div>
+
+            <div class="question-block">
+                <div class="dialogue">
+                    💬 Hỏi: Where are <b>you</b> from? <br>
+                    ➔ Đáp: 
+                    <select data-ans="i am">
+                        <option value="">-- Chọn --</option>
+                        <option value="you are">You are</option>
+                        <option value="i am">I am</option>
+                        <option value="it is">It is</option>
+                    </select>
+                    from America.
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Khi ai đó hỏi "Bạn từ đâu đến?" (Where are you...), mình phải trả lời về chính mình là <b>I am</b> (Tôi đến từ...).</div>
+            </div>
+
+            <div class="question-block">
+                <div class="dialogue">
+                    💬 Hỏi: Where are <b>Ben and Tim</b> from? <br>
+                    ➔ Đáp: 
+                    <select data-ans="they are">
+                        <option value="">-- Chọn --</option>
+                        <option value="he is">He is</option>
+                        <option value="we are">We are</option>
+                        <option value="they are">They are</option>
+                    </select>
+                    from Korea.
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> "Ben and Tim" là 2 người (số nhiều), chúng ta dùng đại từ thay thế là <b>They are</b> (Họ từ...).</div>
+            </div>
+
+            <div class="question-block">
+                <div class="dialogue">
+                    💬 Hỏi: Where is <b>he</b> from? <br>
+                    ➔ Đáp: 
+                    <select data-ans="he is">
+                        <option value="">-- Chọn --</option>
+                        <option value="he is">He is</option>
+                        <option value="she is">She is</option>
+                        <option value="it is">It is</option>
+                    </select>
+                    from Japan.
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Câu hỏi hỏi về một cậu con trai "he", ta dùng <b>He is</b> để trả lời.</div>
+            </div>
+        </div>
+
+        <!-- BÀI 2 -->
+        <div class="exercise-section">
+            <div class="exercise-title">⭐ Bước 2: Thám tử nhí - Tự viết câu trả lời hoàn chỉnh</div>
+            <p style="font-size: 14px; color: #666; margin-top: -10px;">Bé hãy nhìn câu hỏi và thông tin gợi ý trong ngoặc để gõ câu trả lời đầy đủ nhé! (Có thể viết tắt hoặc viết đầy đủ đều được).</p>
+
+            <div class="question-block">
+                <div class="cue-box">Gợi ý: Bạn Mary đến từ nước Anh (England)</div>
+                <div class="dialogue">
+                    💬 Hỏi: Where is Mary from? <br>
+                    ➔ Đáp: <input type="text" placeholder="Nhập câu trả lời của con..." data-answers="['she is from england', 'shes from england']">
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Mary là con gái (She). Câu trả lời chính xác: <b>She is from England</b> (hoặc <b>She's from England</b>).</div>
+            </div>
+
+            <div class="question-block">
+                <div class="cue-box">Gợi ý: Hỏi chính con đó! Con đến từ Việt Nam (Vietnam)</div>
+                <div class="dialogue">
+                    💬 Hỏi: Where are you from? <br>
+                    ➔ Đáp: <input type="text" placeholder="Nhập câu trả lời của con..." data-answers="['i am from vietnam', 'im from vietnam']">
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Hỏi "you" thì con đáp về bản thân mình: <b>I am from Vietnam</b> (hoặc viết tắt là <b>I'm from Vietnam</b>).</div>
+            </div>
+
+            <div class="question-block">
+                <div class="cue-box">Gợi ý: Bạn Peter đến từ nước Mỹ (America)</div>
+                <div class="dialogue">
+                    💬 Hỏi: Where is Peter from? <br>
+                    ➔ Đáp: <input type="text" placeholder="Nhập câu trả lời của con..." data-answers="['he is from america', 'hes from america']">
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Peter là một bạn nam (He). Đáp lại: <b>He is from America</b> (hoặc <b>He's from America</b>).</div>
+            </div>
+
+            <div class="question-block">
+                <div class="cue-box">Gợi ý: Hai bạn Alex và Kim đến từ Hàn Quốc (Korea)</div>
+                <div class="dialogue">
+                    💬 Hỏi: Where are Alex and Kim from? <br>
+                    ➔ Đáp: <input type="text" placeholder="Nhập câu trả lời của con..." data-answers="['they are from korea', 'theyre from korea']">
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Có 2 người là Alex và Kim nên ta dùng "They" (Họ). Đáp lại: <b>They are from Korea</b> (hoặc <b>They're from Korea</b>).</div>
+            </div>
+
+            <div class="question-block">
+                <div class="cue-box">Gợi ý: Chú chuột túi Kangaroo (It) đến từ nước Úc (Australia)</div>
+                <div class="dialogue">
+                    💬 Hỏi: Where is it from? <br>
+                    ➔ Đáp: <input type="text" placeholder="Nhập câu trả lời của con..." data-answers="['it is from australia', 'its from australia']">
+                    <span class="feedback"></span>
+                </div>
+                <div class="explanation">💡 <b>Giải thích:</b> Câu hỏi hỏi "it" (con vật/đồ vật), con dùng luôn "it" để trả lời: <b>It is from Australia</b> (hoặc <b>It's from Australia</b>).</div>
+            </div>
+        </div>
+
+        <!-- Nút nộp bài -->
+        <div class="btn-container">
+            <button type="button" onclick="checkAnswers()">Nộp Bài Check Đáp Án 🎉</button>
+        </div>
+    </form>
+
+    <div class="score-board" id="scoreBoard"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    let blocks = document.querySelectorAll('.question-block');
+    let correctCount = 0;
+
+    blocks.forEach(block => {
+        let isBlockCorrect = false;
+        let select = block.querySelector('select');
+        let textInput = block.querySelector('input[type="text"]');
+        let feedback = block.querySelector('.feedback');
+        let explanation = block.querySelector('.explanation');
+
+        // Hiển thị phần giải thích
+        if(explanation) explanation.style.display = 'block';
+
+        // Check trắc nghiệm bài 1
+        if (select) {
+            if (select.value === select.getAttribute('data-ans')) {
+                isBlockCorrect = true;
+            }
+        }
+
+        // Check tự luận bài 2 (Hỗ trợ nhiều phương án viết tắt/viết đầy đủ)
+        if (textInput) {
+            let userVal = textInput.value.trim().toLowerCase().replace(/[?.'’!]/g, '').replace(/\s+/g, ' ');
+            let allowedAnswers = eval(textInput.getAttribute('data-answers')); // mảng các đáp án đúng đã được cấu hình
+            
+            // Duyệt qua danh sách đáp án đúng được chấp nhận
+            for (let i = 0; i < allowedAnswers.length; i++) {
+                let cleanExpected = allowedAnswers[i].trim().toLowerCase().replace(/[?.'’!]/g, '').replace(/\s+/g, ' ');
+                if (userVal === cleanExpected) {
+                    isBlockCorrect = true;
+                    break;
+                }
+            }
+        }
+
+        // Đổi giao diện hiển thị dựa trên kết quả đúng sai
+        if (isBlockCorrect) {
+            feedback.innerHTML = " ✔️ Xuất sắc!";
+            feedback.className = "feedback correct-text";
+            block.style.backgroundColor = "#EBF5FB"; // Đổi màu nền xanh dịu
+            correctCount++;
+        } else {
+            feedback.innerHTML = " ❌ Cố lên một chút!";
+            feedback.className = "feedback incorrect-text";
+            block.style.backgroundColor = "#FDEDEC"; // Đổi màu nền hồng nhạt
+        }
+    });
+
+    // Hiện bảng điểm
+    let scoreBoard = document.getElementById('scoreBoard');
+    scoreBoard.style.display = 'block';
+    scoreBoard.innerHTML = `🎉 Bé đã làm đúng được ${correctCount}/${blocks.length} câu trả lời! 🎉`;
+    scoreBoard.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
